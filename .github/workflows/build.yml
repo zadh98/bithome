@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q BitHome.zip
+      - run: for f in ./*.zip; do unzip -oq "$f"; done
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
