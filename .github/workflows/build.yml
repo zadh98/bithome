@@ -7,7 +7,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: for f in ./*.zip; do unzip -oq "$f"; done
+      - name: Descomprimir el proyecto
+        run: |
+          ZIP="BitHome.zip"
+          if [ ! -f "$ZIP" ]; then ZIP=$(ls *.zip | head -n 1); fi
+          echo "Descomprimiendo $ZIP"
+          unzip -o "$ZIP"
+          ls BitHome
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -15,8 +21,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
-      - run: gradle assembleDebug --no-daemon
+      - name: Compilar
         working-directory: BitHome
+        run: gradle assembleDebug --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: BitHome-debug
